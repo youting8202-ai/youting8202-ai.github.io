@@ -153,6 +153,26 @@
   .shots img { width:calc((100% - 16px)/3); border-radius:8px; border:1px solid var(--line); }
   @media (max-width: 760px) { .exp-item { grid-template-columns: 1fr; } }
 
+
+  /* v3: featured work */
+  .exp-item.nofig { grid-template-columns: 1fr; }
+  .wnote { color: var(--muted); font-size: .9rem; margin: -10px 0 14px; }
+  .wfilter { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .wfilter button { border:1px solid var(--line); background:#fff; color:var(--navy); padding:5px 14px; border-radius:999px; cursor:pointer; font-size:.9rem; font-family:inherit; }
+  .wfilter button.on { background:var(--teal); border-color:var(--teal); color:#fff; }
+  .wgrid { display:grid; gap:16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .wcard { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; transition:border-color .2s, transform .2s; }
+  .wcard:hover { border-color:var(--teal); transform:translateY(-2px); }
+  .wcard img { width:100%; aspect-ratio: 16/9; object-fit:contain; object-position:center; display:block; cursor:zoom-in; border-bottom:1px solid var(--line); background:#e6f4f6; }
+  .wbody { padding:14px 16px; }
+  .wbody h3 { font-size:1.02rem; color:var(--navy); }
+  .wbody p { color:var(--muted); font-size:.9rem; margin-top:4px; }
+  .wtech { margin-top:8px; font-size:.8rem; color:var(--teal); font-weight:600; }
+  .wcard.hide { display:none; }
+  #lb { position:fixed; inset:0; background:rgba(10,25,40,.88); display:none; align-items:center; justify-content:center; z-index:50; padding:20px; cursor:zoom-out; }
+  #lb.on { display:flex; }
+  #lb img { max-width:100%; max-height:100%; border-radius:8px; box-shadow:0 10px 40px rgba(0,0,0,.5); }
+
   [data-zh] { display: none; }
   body.zh [data-en] { display: none; }
   body.zh [data-zh] { display: revert; }
@@ -174,6 +194,7 @@
       <a href="#expertise"><span data-en>Expertise</span><span data-zh>專業領域</span></a>
       <a href="#skills"><span data-en>Skills</span><span data-zh>技能</span></a>
       <a href="#experience"><span data-en>Experience</span><span data-zh>工作經驗</span></a>
+      <a href="#work"><span data-en>Work</span><span data-zh>代表作品</span></a>
       <a href="#projects"><span data-en>Projects</span><span data-zh>個人專案</span></a>
       <a href="#contact"><span data-en>Contact</span><span data-zh>聯絡</span></a>
       <button class="lang-btn" id="langBtn" type="button">中文</button>
@@ -276,7 +297,7 @@
       </tr>
       <tr>
         <th><span data-en>OCR &amp; Imaging</span><span data-zh>OCR／影像處理</span></th>
-        <td><span class="chip">Tesseract (training)</span><span class="chip">EasyOCR</span><span class="chip">PaddleOCR</span><span class="chip">ImageMagick</span></td>
+        <td><span class="chip">Tesseract (training)</span><span class="chip">PaddleOCR</span><span class="chip">EasyOCR</span><span class="chip">YOLOv8</span><span class="chip">OpenCV</span><span class="chip">ImageMagick</span></td>
       </tr>
       <tr>
         <th><span data-en>API &amp; Testing</span><span data-zh>API 與測試</span></th>
@@ -285,6 +306,18 @@
       <tr>
         <th><span data-en>Version Control</span><span data-zh>版本控管</span></th>
         <td><span class="chip">Git</span><span class="chip">CVS</span></td>
+      </tr>
+      <tr>
+        <th><span data-en>Security &amp; PKI</span><span data-zh>資安／憑證</span></th>
+        <td><span class="chip">X.509</span><span class="chip">PKCS#7 / #11</span><span class="chip">CRL / OCSP</span><span class="chip">JWT</span><span class="chip">FIDO</span></td>
+      </tr>
+      <tr>
+        <th><span data-en>Messaging</span><span data-zh>訊息佇列</span></th>
+        <td><span class="chip">ActiveMQ</span><span class="chip">STOMP</span></td>
+      </tr>
+      <tr>
+        <th><span data-en>Document Conversion</span><span data-zh>文件轉檔</span></th>
+        <td><span class="chip">Apache Batik</span><span class="chip">iText</span><span class="chip">Ghostscript</span><span class="chip">ODF</span></td>
       </tr>
       <tr>
         <th><span data-en>AI Tools</span><span data-zh>AI 工具</span></th>
@@ -314,32 +347,88 @@
         </div>
         <div class="exp-fig"><span class="fig-no">Fig. 2</span><svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg" role="img"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e8914a"/></marker></defs><circle cx="150" cy="75" r="50" fill="none" stroke="#9fb3c4" stroke-width="1.5" stroke-dasharray="4 4"/><rect x="116" y="10" width="68" height="24" rx="12" fill="#ffffff" stroke="#1f8a9e" stroke-width="1.5"/><text x="150" y="26" font-size="10" font-weight="600" fill="#0f2a44" text-anchor="middle" font-family="Segoe UI,sans-serif">Analyze</text><rect x="216" y="63" width="68" height="24" rx="12" fill="#ffffff" stroke="#1f8a9e" stroke-width="1.5"/><text x="250" y="79" font-size="10" font-weight="600" fill="#0f2a44" text-anchor="middle" font-family="Segoe UI,sans-serif">Fix</text><rect x="116" y="116" width="68" height="24" rx="12" fill="#ffffff" stroke="#1f8a9e" stroke-width="1.5"/><text x="150" y="132" font-size="10" font-weight="600" fill="#0f2a44" text-anchor="middle" font-family="Segoe UI,sans-serif">Test</text><rect x="16" y="63" width="68" height="24" rx="12" fill="#ffffff" stroke="#1f8a9e" stroke-width="1.5"/><text x="50" y="79" font-size="10" font-weight="600" fill="#0f2a44" text-anchor="middle" font-family="Segoe UI,sans-serif">Report</text><line x1="186" y1="28" x2="236" y2="58" stroke="#e8914a" stroke-width="2" marker-end="url(#ah)"/><line x1="240" y1="92" x2="188" y2="124" stroke="#e8914a" stroke-width="2" marker-end="url(#ah)"/><line x1="114" y1="124" x2="62" y2="92" stroke="#e8914a" stroke-width="2" marker-end="url(#ah)"/><line x1="64" y1="58" x2="112" y2="28" stroke="#e8914a" stroke-width="2" marker-end="url(#ah)"/><rect x="128" y="55" width="44" height="40" rx="8" fill="#0f2a44" stroke="#0f2a44" stroke-width="1.5"/><circle cx="141" cy="72" r="4" fill="#7fd3e0"/><circle cx="159" cy="72" r="4" fill="#7fd3e0"/><rect x="140" y="82" width="20" height="3" rx="1.5" fill="#7fd3e0"/><line x1="150" y1="55" x2="150" y2="47" stroke="#0f2a44" stroke-width="2"/><circle cx="150" cy="45" r="3" fill="#e8914a"/><text x="150" y="108" font-size="9" font-weight="600" fill="#1f8a9e" text-anchor="middle" font-family="Segoe UI,sans-serif">AI</text></svg></div>
       </div>
-      <div class="exp-item">
+      <div class="exp-item nofig">
         <div>
         <h3><span data-en>Document Recognition (OCR)</span><span data-zh>文件辨識（OCR）</span></h3>
         <p data-en>Built document recognition solutions for paper forms, transport tickets and invoices, including OCR model training and image preprocessing.</p>
         <p data-zh>開發紙本文件、車票、發票等辨識方案，含 OCR 模型訓練與影像前處理。</p>
         <div class="stack"><span class="chip">Tesseract</span><span class="chip">EasyOCR</span><span class="chip">PaddleOCR</span><span class="chip">Python</span></div>
         </div>
-        <div class="exp-fig"><span class="fig-no">Fig. 3</span><svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg" role="img"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e8914a"/></marker></defs><rect x="12" y="28" width="58" height="78" rx="3" fill="#ffffff" stroke="#9fb3c4" stroke-width="1.5"/><rect x="20" y="40" width="42" height="4" rx="2" fill="#9fb3c4"/><rect x="20" y="50" width="34" height="4" rx="2" fill="#9fb3c4"/><rect x="20" y="60" width="42" height="4" rx="2" fill="#9fb3c4"/><rect x="20" y="70" width="26" height="4" rx="2" fill="#9fb3c4"/><rect x="20" y="80" width="38" height="4" rx="2" fill="#9fb3c4"/><rect x="20" y="90" width="30" height="4" rx="2" fill="#9fb3c4"/><text x="41" y="124" font-size="10" font-weight="600" fill="#0f2a44" text-anchor="middle" font-family="Segoe UI,sans-serif">Scan</text><line x1="76" y1="67" x2="100" y2="67" stroke="#e8914a" stroke-width="2" marker-end="url(#ah)"/><rect x="104" y="28" width="58" height="78" rx="3" fill="#ffffff" stroke="#1f8a9e" stroke-width="1.5"/><path d="M110 36 h10 M110 36 v10 M156 36 h-10 M156 36 v10 M110 98 h10 M110 98 v-10 M156 98 h-10 M156 98 v-10" stroke="#e8914a" stroke-width="2"/><rect x="118" y="52" width="30" height="4" rx="2" fill="#1f8a9e" opacity=".6"/><rect x="118" y="62" width="30" height="4" rx="2" fill="#1f8a9e" opacity=".6"/><rect x="118" y="72" width="30" height="4" rx="2" fill="#1f8a9e" opacity=".6"/><rect x="118" y="82" width="30" height="4" rx="2" fill="#1f8a9e" opacity=".6"/><text x="133" y="124" font-size="10" font-weight="600" fill="#0f2a44" text-anchor="middle" font-family="Segoe UI,sans-serif">Preprocess</text><line x1="168" y1="67" x2="192" y2="67" stroke="#e8914a" stroke-width="2" marker-end="url(#ah)"/><rect x="196" y="26" width="92" height="82" rx="6" fill="#ffffff" stroke="#1f8a9e" stroke-width="1.5"/><text x="204" y="44" font-size="9" fill="#5b6b7b" font-family="Segoe UI,sans-serif">No.</text><rect x="236" y="36" width="44" height="11" rx="2" fill="#e6f4f6"/><text x="204" y="62" font-size="9" fill="#5b6b7b" font-family="Segoe UI,sans-serif">Date</text><rect x="236" y="54" width="44" height="11" rx="2" fill="#e6f4f6"/><text x="204" y="80" font-size="9" fill="#5b6b7b" font-family="Segoe UI,sans-serif">Total</text><rect x="236" y="72" width="44" height="11" rx="2" fill="#fde3cf"/><text x="204" y="98" font-size="9" fill="#5b6b7b" font-family="Segoe UI,sans-serif">Tax</text><rect x="236" y="90" width="44" height="11" rx="2" fill="#e6f4f6"/><text x="242" y="124" font-size="10" font-weight="600" fill="#0f2a44" text-anchor="middle" font-family="Segoe UI,sans-serif">Structured Data</text></svg></div>
       </div>
-      <div class="exp-item">
+      <div class="exp-item nofig">
         <div>
         <h3><span data-en>Enterprise Web Systems</span><span data-zh>企業 Web 系統</span></h3>
         <p data-en>Developed and maintained enterprise Java web applications and web services.</p>
         <p data-zh>開發與維護企業 Java Web 應用與 Web Service。</p>
         <div class="stack"><span class="chip">Java EE</span><span class="chip">Tomcat</span><span class="chip">Web Services</span></div>
         </div>
-        <div class="exp-fig"><span class="fig-no">Fig. 4</span><svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg" role="img"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e8914a"/></marker></defs><rect x="14" y="40" width="76" height="56" rx="6" fill="#ffffff" stroke="#1f8a9e" stroke-width="1.5"/><rect x="14" y="40" width="76" height="12" rx="6" fill="#1f8a9e"/><rect x="22" y="60" width="60" height="6" rx="3" fill="#9fb3c4"/><rect x="22" y="72" width="40" height="6" rx="3" fill="#9fb3c4"/><rect x="22" y="84" width="24" height="6" rx="3" fill="#e8914a"/><text x="52" y="114" font-size="10" font-weight="600" fill="#0f2a44" text-anchor="middle" font-family="Segoe UI,sans-serif">Web Client</text><line x1="96" y1="60" x2="128" y2="60" stroke="#e8914a" stroke-width="2" marker-end="url(#ah)"/><line x1="128" y1="78" x2="96" y2="78" stroke="#1f8a9e" stroke-width="2" stroke-dasharray="4 3"/><text x="112" y="52" font-size="8" font-weight="600" fill="#e8914a" text-anchor="middle" font-family="Segoe UI,sans-serif">HTTP</text><rect x="132" y="30" width="60" height="76" rx="6" fill="#0f2a44" stroke="#0f2a44" stroke-width="1.5"/><rect x="140" y="40" width="44" height="14" rx="3" fill="#173a5c" stroke="#7fd3e0" stroke-width="1"/><circle cx="176" cy="47" r="2.5" fill="#28c840"/><rect x="140" y="60" width="44" height="14" rx="3" fill="#173a5c" stroke="#7fd3e0" stroke-width="1"/><circle cx="176" cy="67" r="2.5" fill="#28c840"/><rect x="140" y="80" width="44" height="14" rx="3" fill="#173a5c" stroke="#7fd3e0" stroke-width="1"/><circle cx="176" cy="87" r="2.5" fill="#28c840"/><text x="162" y="124" font-size="10" font-weight="600" fill="#0f2a44" text-anchor="middle" font-family="Segoe UI,sans-serif">App Server</text><line x1="198" y1="68" x2="226" y2="68" stroke="#e8914a" stroke-width="2" marker-end="url(#ah)"/><text x="212" y="60" font-size="8" font-weight="600" fill="#e8914a" text-anchor="middle" font-family="Segoe UI,sans-serif">WS</text><ellipse cx="258" cy="44" rx="26" ry="8" fill="#ffffff" stroke="#1f8a9e" stroke-width="1.5"/><path d="M232 44 v48 a26 8 0 0 0 52 0 v-48" fill="#ffffff" stroke="#1f8a9e" stroke-width="1.5"/><path d="M232 60 a26 8 0 0 0 52 0 M232 76 a26 8 0 0 0 52 0" fill="none" stroke="#1f8a9e" stroke-width="1"/><text x="258" y="124" font-size="10" font-weight="600" fill="#0f2a44" text-anchor="middle" font-family="Segoe UI,sans-serif">Database</text></svg></div>
       </div>
-      <div class="exp-item">
+      <div class="exp-item nofig">
         <div>
         <h3><span data-en>Mobile Applications</span><span data-zh>行動應用</span></h3>
         <p data-en>Developed Android and cross-platform mobile applications.</p>
         <p data-zh>開發 Android 與跨平台行動應用。</p>
         <div class="stack"><span class="chip">Android</span><span class="chip">Java</span><span class="chip">Flutter</span></div>
         </div>
-        <div class="exp-fig"><span class="fig-no">Fig. 5</span><svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg" role="img"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e8914a"/></marker></defs><rect x="18" y="22" width="56" height="100" rx="10" fill="#0f2a44" stroke="#0f2a44" stroke-width="1.5"/><rect x="23" y="32" width="46" height="80" rx="3" fill="#ffffff"/><rect x="28" y="40" width="36" height="8" rx="2" fill="#1f8a9e"/><rect x="28" y="54" width="36" height="16" rx="3" fill="#e6f4f6" stroke="#1f8a9e"/><rect x="28" y="76" width="36" height="16" rx="3" fill="#e6f4f6" stroke="#1f8a9e"/><rect x="28" y="98" width="20" height="8" rx="2" fill="#e8914a"/><text x="46" y="138" font-size="10" font-weight="600" fill="#0f2a44" text-anchor="middle" font-family="Segoe UI,sans-serif">Android</text><rect x="226" y="22" width="56" height="100" rx="10" fill="#0f2a44" stroke="#0f2a44" stroke-width="1.5"/><rect x="231" y="32" width="46" height="80" rx="3" fill="#ffffff"/><rect x="236" y="40" width="36" height="8" rx="2" fill="#1f8a9e"/><rect x="236" y="54" width="36" height="16" rx="3" fill="#e6f4f6" stroke="#1f8a9e"/><rect x="236" y="76" width="36" height="16" rx="3" fill="#e6f4f6" stroke="#1f8a9e"/><rect x="236" y="98" width="20" height="8" rx="2" fill="#e8914a"/><text x="254" y="138" font-size="10" font-weight="600" fill="#0f2a44" text-anchor="middle" font-family="Segoe UI,sans-serif">iOS</text><rect x="110" y="48" width="80" height="48" rx="8" fill="#ffffff" stroke="#1f8a9e" stroke-width="1.5"/><text x="150" y="70" font-size="13" font-weight="700" fill="#1f8a9e" text-anchor="middle" font-family="Consolas,monospace">&lt;/&gt;</text><text x="150" y="88" font-size="9" font-weight="600" fill="#0f2a44" text-anchor="middle" font-family="Segoe UI,sans-serif">Shared Code</text><line x1="108" y1="72" x2="80" y2="72" stroke="#e8914a" stroke-width="2" marker-end="url(#ah)"/><line x1="192" y1="72" x2="220" y2="72" stroke="#e8914a" stroke-width="2" marker-end="url(#ah)"/><text x="150" y="120" font-size="10" font-weight="600" fill="#e8914a" text-anchor="middle" font-family="Segoe UI,sans-serif">Flutter</text></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2 class="sec-title"><span data-en>Featured Work</span><span data-zh>代表作品</span></h2>
+    <p class="wnote"><span data-en>Illustrations are redrawn with sample data; product and client details are omitted.</span><span data-zh>示意圖皆以範例資料重繪，不含任何產品與客戶資訊。</span></p>
+    <div class="wfilter">
+      <button class="on" data-f="all"><span data-en>All</span><span data-zh>全部</span></button>
+      <button data-f="mobile"><span data-en>Mobile</span><span data-zh>行動應用</span></button>
+      <button data-f="pki"><span data-en>Security &amp; Signing</span><span data-zh>憑證與簽章</span></button>
+      <button data-f="doc"><span data-en>Document Processing</span><span data-zh>文件處理</span></button>
+      <button data-f="ocr"><span data-en>OCR</span><span data-zh>OCR</span></button>
+    </div>
+    <div class="wgrid">
+      <div class="wcard" data-cat="mobile">
+        <img src="work-app1.jpg" alt="Mobile Document Approval App" loading="lazy" onclick="openLb(this.src)">
+        <div class="wbody"><h3><span data-en>Mobile Document Approval App</span><span data-zh>行動公文簽核 App</span></h3>
+        <p data-en>Review and approve documents on mobile, with mobile ID digital signing.</p><p data-zh>手機查閱、核判文件，並以行動憑證完成數位簽章。</p><div class="wtech">Android · Java · FCM</div></div>
+      </div>
+      <div class="wcard" data-cat="mobile">
+        <img src="work-app2.jpg" alt="Enterprise Instant Messaging App" loading="lazy" onclick="openLb(this.src)">
+        <div class="wbody"><h3><span data-en>Enterprise Instant Messaging App</span><span data-zh>企業即時通訊 App</span></h3>
+        <p data-en>Secure chat, groups and org directory with MQ-based real-time delivery.</p><p data-zh>安全的單人／群組對話與組織通訊錄，MQ 即時推送。</p><div class="wtech">Android · ActiveMQ · STOMP</div></div>
+      </div>
+      <div class="wcard" data-cat="mobile">
+        <img src="work-app3.jpg" alt="Meeting Check-in App" loading="lazy" onclick="openLb(this.src)">
+        <div class="wbody"><h3><span data-en>Meeting Check-in App</span><span data-zh>電子化會議簽到 App</span></h3>
+        <p data-en>QR-code check-in for meetings with real-time attendance.</p><p data-zh>掃描 QR Code 完成會議簽到，即時統計出席。</p><div class="wtech">Android · QR Code</div></div>
+      </div>
+      <div class="wcard" data-cat="mobile">
+        <img src="work-app4.jpg" alt="Calendar & Meeting App" loading="lazy" onclick="openLb(this.src)">
+        <div class="wbody"><h3><span data-en>Calendar & Meeting App</span><span data-zh>行事曆與會議管理 App</span></h3>
+        <p data-en>Day/week/month calendar with meeting details and attachments.</p><p data-zh>日／週／月行事曆，整合會議資訊與附件。</p><div class="wtech">Android · Custom View</div></div>
+      </div>
+      <div class="wcard" data-cat="pki">
+        <img src="work-pki.jpg" alt="PKI: From Issuance to Validation" loading="lazy" onclick="openLb(this.src)">
+        <div class="wbody"><h3><span data-en>PKI: From Issuance to Validation</span><span data-zh>PKI 公開金鑰機制全流程</span></h3>
+        <p data-en>CA issuance, smart-card / mobile signing and VA validation.</p><p data-zh>CA 簽發、IC 卡／手機簽章、VA 驗證的完整流程。</p><div class="wtech">X.509 · PKCS#7 · CRL/OCSP</div></div>
+      </div>
+      <div class="wcard" data-cat="pki">
+        <img src="work-jwt.jpg" alt="JWT Issuing & Validation Service" loading="lazy" onclick="openLb(this.src)">
+        <div class="wbody"><h3><span data-en>JWT Issuing & Validation Service</span><span data-zh>JWT 簽發與驗證服務</span></h3>
+        <p data-en>Shared token service with centralized key management.</p><p data-zh>共用 Token 簽發驗證 API，集中管理金鑰。</p><div class="wtech">Java · JWT · REST</div></div>
+      </div>
+      <div class="wcard" data-cat="doc">
+        <img src="work-conv.jpg" alt="File Format Conversion Service" loading="lazy" onclick="openLb(this.src)">
+        <div class="wbody"><h3><span data-en>File Format Conversion Service</span><span data-zh>檔案格式轉換服務</span></h3>
+        <p data-en>Background service converting Office/ODF/HTML/SVG/images to PDF/TIFF.</p><p data-zh>常駐轉檔服務，將各類文件與影像轉為 PDF／TIFF。</p><div class="wtech">Java · Batik · iText · Ghostscript</div></div>
+      </div>
+      <div class="wcard" data-cat="doc">
+        <img src="work-scan.jpg" alt="Image Scanning & OCR System" loading="lazy" onclick="openLb(this.src)">
+        <div class="wbody"><h3><span data-en>Image Scanning & OCR System</span><span data-zh>影像掃描與 OCR 辨識系統</span></h3>
+        <p data-en>Batch scanning with barcode + OCR (custom Tesseract model) extraction.</p><p data-zh>批次掃描，以條碼與 OCR（自訓 Tesseract 模型）擷取票據資訊。</p><div class="wtech">Java Swing · Tesseract</div></div>
+      </div>
+      <div class="wcard" data-cat="ocr">
+        <img src="work-ocr.jpg" alt="Invoice Number Recognition" loading="lazy" onclick="openLb(this.src)">
+        <div class="wbody"><h3><span data-en>Invoice Number Recognition</span><span data-zh>發票號碼辨識流程</span></h3>
+        <p data-en>YOLO detection, OpenCV preprocessing, dual OCR engines and rule-based correction.</p><p data-zh>YOLO 偵測、OpenCV 前處理、雙 OCR 引擎與規則修正。</p><div class="wtech">Python · YOLOv8 · OpenCV · PaddleOCR</div></div>
       </div>
     </div>
   </section>
@@ -384,6 +473,18 @@
 
 <footer>© 2026 Yacht</footer>
 
+<div id="lb" onclick="this.classList.remove('on')"><img alt=""></div>
+<script>
+  function openLb(src){ var lb=document.getElementById('lb'); lb.querySelector('img').src=src; lb.classList.add('on'); }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') document.getElementById('lb').classList.remove('on'); });
+  document.querySelectorAll('.wfilter button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.wfilter button').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on'); var f=b.getAttribute('data-f');
+      document.querySelectorAll('.wcard').forEach(function(c){ c.classList.toggle('hide', f!=='all' && c.getAttribute('data-cat')!==f); });
+    });
+  });
+</script>
 <script>
   (function () {
     var btn = document.getElementById('langBtn');
